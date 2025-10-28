@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title class="ion-text-center">Spotify Clone</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card class="ion-text-center">
+    <ion-card-header>
+      <img src="assets/imgs/audio.png" alt="Artwork" class="artwork" />
+      <!-- src="https://placehold.co/512x512" -->
+
+      <ion-card-subtitle>Unknown • Demo Album</ion-card-subtitle>
+      <ion-card-title>Demo Track</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-range
+        [min]="0"
+        [max]="duration()"
+        [value]="position()"
+        step="1"
+        (ionChange)="onSeek($event)"
+        color="primary"
+      >
+        <ion-label slot="start">{{ position() | number:'1.0-0' }}s</ion-label>
+        <ion-label slot="end">{{ duration() | number:'1.0-0' }}s</ion-label>
+      </ion-range>
+
+      <ion-grid class="controls">
+        <ion-row class="ion-justify-content-center ion-align-items-center">
+          <ion-col size="auto">
+            <ion-button
+              fill="clear"
+              size="large"
+              color="medium"
+              (click)="jumpTo(-1)"
+            >
+              <ion-icon name="play-skip-back-outline"></ion-icon>
+            </ion-button>
+          </ion-col>
+
+          <ion-col size="auto">
+            <ion-button
+              color="success"
+              shape="round"
+              size="large"
+              (click)="onPlayPause()"
+            >
+              <ion-icon
+                slot="icon-only"
+                [name]="playing() ? 'pause' : 'play'"
+              ></ion-icon>
+            </ion-button>
+          </ion-col>
+
+          <ion-col size="auto">
+            <ion-button
+              fill="clear"
+              size="large"
+              color="medium"
+              (click)="jumpTo(1)"
+            >
+              <ion-icon name="play-skip-forward-outline"></ion-icon>
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

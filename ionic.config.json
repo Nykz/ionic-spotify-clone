@@ -1,0 +1,7 @@
+{
+  "name": "cap-media-session",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

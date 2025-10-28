@@ -1,0 +1,12 @@
+// For information on how to create your own theme, please see:
+// http://ionicframework.com/docs/theming/
+/* Dark Theme */
+
+:root {
+  --ion-color-background: #dfdddd;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-color-background: #000;
+  }
+}
